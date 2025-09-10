@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: -1
+      max-request-size: -1
+  security:
+    oauth2:
+      client:
+        registration:
+          cognito:
+            client-id: ${DIFY_PROXY_CLIENT_ID}
+            client-secret: ${DIFY_PROXY_CLIENT_SECRET}
+            authorization-grant-type: authorization_code
+            redirect-uri: https://${DIFY_PROXY_HOST_NAME}/login/oauth2/code/cognito
+            scope: email, openid, profile
+        provider:
+          cognito:
+            issuer-uri: ${AWS_COGNITO_URL}
+      resourceserver:
+        jwt:
+          issuer-uri: ${AWS_COGNITO_URL}
+          jwk-set-uri: ${AWS_COGNITO_URL}/.well-known/jwks.json
+
+dify:
+  base-url: ${DIFY_BASE_URL}
+  access-control-disabled: ${DIFY_ACCESS_CONTROL_DISABLED}
+  app-ui-enabled: ${DIFY_APP_UI_ENABLED}
+
+logging:
+  level:
+    org.springframework.security: DEBUG

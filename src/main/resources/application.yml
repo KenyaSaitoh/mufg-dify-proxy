@@ -1,0 +1,34 @@
+server:
+  port: 80
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: -1
+      max-request-size: -1
+  security:
+    oauth2:
+      client:
+        registration:
+          cognito:
+            client-id: 1g036nlco94ssnkblg8vbthivr
+            client-secret: 1k2sola7n6bl1mt5v1vqpb47dj638u5lcv1dk19nqhh30v0e568r
+            authorization-grant-type: authorization_code
+            redirect-uri: http://localhost/login/oauth2/code/cognito
+            scope: email, openid, profile
+        provider:
+          cognito:
+            issuer-uri: https://cognito-idp.ap-northeast-1.amazonaws.com/ap-northeast-1_EpGNuPXGe
+      resourceserver:
+        jwt:
+          issuer-uri: https://cognito-idp.ap-northeast-1.amazonaws.com/ap-northeast-1_EpGNuPXGe
+          jwk-set-uri: https://cognito-idp.ap-northeast-1.amazonaws.com/ap-northeast-1_EpGNuPXGe/.well-known/jwks.json
+
+dify:
+  base-url: http://localhost:18080
+  access-control-disabled: false
+  app-ui-enabled: false
+  
+logging:
+  level:
+    org.springframework.security: DEBUG
