@@ -1,4 +1,4 @@
-package jp.co.signpost.spchat.difyproxy;
+package streamline.difyproxy;
 
 import java.io.IOException;
 

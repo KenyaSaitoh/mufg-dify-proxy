@@ -1,4 +1,4 @@
-package jp.co.signpost.spchat.difyproxy;
+package streamline.difyproxy;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

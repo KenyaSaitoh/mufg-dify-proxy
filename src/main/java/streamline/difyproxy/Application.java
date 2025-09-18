@@ -1,4 +1,4 @@
-package jp.co.signpost.spchat.difyproxy;
+package streamline.difyproxy;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
